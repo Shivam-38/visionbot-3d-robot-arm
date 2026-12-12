@@ -39,16 +39,21 @@ for name, pos in wheel_specs:
 
 
 shoulder = Entity(parent=rover, position=(0, 0.2, 0))
-upper_arm = Entity(parent=shoulder, model='cube', scale=(0.3, 2, 0.3), position=(0, 1, 0), color=color.orange)
+upper_arm = Entity(parent=shoulder, model='cube', scale=(0.3, 4, 0.3), position=(0, 1, 0), color=color.orange)
 
-elbow = Entity(parent=shoulder, position=(0, 2, 0))
-forearm = Entity(parent=elbow, model='cube', scale=(0.25, 1.5, 0.25), position=(0, 0.75, 0), color=color.azure)
+lower_joint = Entity(parent=shoulder, position=(0,1,0))
+ljoint= Entity(parent=lower_joint, model= 'sphere', scale=0.5,position=(0, 1, 0), color=color.gray)
+
+elbow = Entity(parent=lower_joint, position=(0, 1, 0))
+forearm = Entity(parent=elbow, model='cube', scale=(0.25, 2, 0.25), position=(0, 0.75, 0), color=color.azure)
 
 # wrist = Entity(parent=elbow, position=(0, 0.75, 0))
 # wrist_joint = Entity(model='cube', scale=(2,0.8,0.5),parent=wrist, position=(0, 0.75, 0), color=color.pink)
 
+
+
 upper_joint = Entity(parent=elbow, position=(0,0.75,0))
-joint= Entity(parent=upper_joint, model= 'sphere', scale=0.5,position=(0, 0.75, 0), color=color.red) 
+ujoint= Entity(parent=upper_joint, model= 'sphere', scale=0.5,position=(0, 0.75, 0), color=color.gray) 
 
 
 
