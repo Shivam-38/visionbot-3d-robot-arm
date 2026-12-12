@@ -50,8 +50,8 @@ forearm = Entity(parent=elbow, model='cube', scale=(0.25, 2, 0.25), position=(0,
 head_stand_pivot = Entity(parent=rover,position=(0, 0.5, 1.3))
 head_stand = Entity(model="cube", parent=head_stand_pivot, scale=(0.2,1,0.2), position=(0,0,0), color=color.black)
 
-# head_pivot = Entity(parent=head_stand_pivot, position=())
-# head = Entity(model='cube', scale=(1.7,0.8,0.5),parent=head_pivot, position=(0, 0,0), color=color.pink)
+head_pivot = Entity(parent=head_stand_pivot, position=(0,0.5,0))
+head = Entity(model='cube', scale=(1.7,0.8,0.5),parent=head_pivot, position=(0, 0,0), color=color.pink)
 
 
 
