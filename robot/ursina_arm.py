@@ -47,8 +47,9 @@ ljoint= Entity(parent=lower_joint, model= 'sphere', scale=0.5,position=(0, 1, 0)
 elbow = Entity(parent=lower_joint, position=(0, 1, 0))
 forearm = Entity(parent=elbow, model='cube', scale=(0.25, 2, 0.25), position=(0, 1, 0), color=color.azure)
 
-# wrist = Entity(parent=elbow, position=(0, 0.75, 0))
-# wrist_joint = Entity(model='cube', scale=(2,0.8,0.5),parent=wrist, position=(0, 0.75, 0), color=color.pink)
+
+head_pivot = Entity(parent=rover, position=(0, 0.5, 1.3))
+head = Entity(model='cube', scale=(1.7,0.8,0.5),parent=head_pivot, position=(0, 0,0), color=color.pink)
 
 
 
