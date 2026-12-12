@@ -25,3 +25,6 @@ To explore the integration of computer vision, hand tracking, and 3D simulation 
 Project Status
 
 Currently under development.
+
+License
+Distributed under the MIT License. See LICENSE for more information.
