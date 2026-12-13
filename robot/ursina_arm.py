@@ -74,6 +74,12 @@ for pos in tip_base:
                       color=color.pink,
                       position=pos)
      base.append(tip_base)
+     Entity(parent=tip_base,
+                      model=Cylinder(resolution=24, radius=0.5, height=0.1),
+                      color=color.gray,
+                      position=(0,0.5,0))
+     base.append(tip_base)
+     
 
 
 def update():
