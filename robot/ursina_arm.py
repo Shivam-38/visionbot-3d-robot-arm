@@ -97,4 +97,10 @@ def update():
     if held_keys['1']:
         elbow.rotation_x -= 60 * time.dt
 
+    if held_keys['2']:
+            head_stand_pivot.rotation_y -= 60 * time.dt
+    if held_keys['3']:
+            head_stand_pivot.rotation_y += 60 * time.dt
+    
+
 app.run()
