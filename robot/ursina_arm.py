@@ -1,7 +1,7 @@
 from ursina import *
 
 app = Ursina()
-EditorCamera()  
+EditorCamera()
 
 rover = Entity(position=(0, 0.5, 0))
 
@@ -9,10 +9,9 @@ rover = Entity(position=(0, 0.5, 0))
 Entity(model='plane', scale=50, color=color.dark_gray, texture='white_cube', texture_scale=(10, 10))
 
 
-base = Entity(parent=rover, model='cube', scale=(2, 0.4, 3), color=color.gray)
+chassis = Entity(parent=rover, model='cube', scale=(2, 0.4, 3), color=color.gray)
 
 wheel_radius = 0.4
-
 wheel_specs = [
     ("front_right", ( 1.15, -0.1,  1.0)),
     ("front_left",  (-1.15, -0.1,  1.0)),
@@ -39,51 +38,73 @@ for name, pos in wheel_specs:
 
 
 shoulder = Entity(parent=rover, position=(0, 0.2, -0.5))
-upper_arm = Entity(parent=shoulder, model='cube', scale=(0.3, 4, 0.3), position=(0, 2, 0), color=color.orange)
+upper_arm = Entity(parent=shoulder, model='cube', scale=(0.3, 3.0, 0.3), position=(0, 1.5, 0), color=color.orange)
 
-lower_joint = Entity(parent=shoulder, position=(0,3,0))
-ljoint= Entity(parent=lower_joint, model= 'sphere', scale=0.5,position=(0, 1, 0), color=color.gray)
 
-elbow = Entity(parent=lower_joint, position=(0, 1, 0))
-forearm = Entity(parent=elbow, model='cube', scale=(0.25, 2, 0.25), position=(0, 1, 0), color=color.azure)
+elbow = Entity(parent=shoulder, position=(0, 3.0, 0))
+Entity(parent=elbow, model='sphere', scale=0.45, color=color.gray) 
+forearm = Entity(parent=elbow, model='cube', scale=(0.25, 2.0, 0.25), position=(0, 1.0, 0), color=color.azure)
 
-head_stand_pivot = Entity(parent=rover,position=(0, 0.5, 1.3))
-head_stand = Entity(model="cube", parent=head_stand_pivot, scale=(0.2,1,0.2), position=(0,0,0), color=color.black)
 
-head_pivot = Entity(parent=head_stand_pivot, position=(0,0.5,0))
-head = Entity(model='cube', scale=(1.7,0.8,0.5),parent=head_pivot, position=(0, 0,0), color=color.pink)
+wrist = Entity(parent=elbow, position=(0, 2.0, 0))
+Entity(parent=wrist, model='sphere', scale=0.42, color=color.gray)  
 
-eye_position = [(0.5,0,0.25),(-0.5,0,0.25)]
+
+left_claw_pivot = Entity(parent=wrist, position=(-0.1, 0.18, 0))
+right_claw_pivot = Entity(parent=wrist, position=( 0.1, 0.18, 0))
+
+def build_crab_pincer(pivot, side):
+   
+    pincer_arm = Entity(
+        parent=pivot,
+        model='cube',
+        scale=(0.12, 0.65, 0.16),
+        position=(side * 0.08, 0.30, 0),
+        rotation_z=-side * 18,
+        color=color.pink
+    )
+    
+    claw_tip = Entity(
+        parent=pincer_arm,
+        model='cube',
+        scale=(0.10, 0.45, 0.14),
+        position=(side * 0.14, 0.42, 0),
+        rotation_z=-side * 55,
+        color=color.cyan
+    )
+    return pivot, pincer_arm, claw_tip
+
+build_crab_pincer(left_claw_pivot, side=-0.5)
+build_crab_pincer(right_claw_pivot, side=0.5)
+
+
+target_cube = Entity(model='cube', scale=0.45, position=(0, 0.225, 2.4), color=color.gold, collider='box')
+
+
+head_stand_pivot = Entity(parent=rover, position=(0, 0.2, 1.1))
+Entity(parent=head_stand_pivot, model='cube', scale=(0.2, 0.9, 0.2), position=(0, 0.45, 0), color=color.black)
+
+head_pivot = Entity(parent=head_stand_pivot, position=(0, 0.9, 0))
+Entity(parent=head_pivot, model='cube', scale=(1.5, 0.7, 0.45), position=(0, 0.35, 0), color=color.pink)
+
+eye_positions = [(0.45, 0.35, 0.24), (-0.45, 0.35, 0.24)]
 eyes = []
-for pos in eye_position:
-    eye_position=Entity(parent=head_pivot,model=Cylinder(resolution=24, radius=0.5, height=0.1), 
-                        scale=(0.5),position=pos,color=color.black,rotation_x=90)
-    eyes.append(eye_position)
-     
+for pos in eye_positions:
+    eye = Entity(
+        parent=head_pivot,
+        model=Cylinder(resolution=24, radius=0.22, height=0.08),
+        position=pos,
+        rotation_x=90,
+        color=color.black
+    )
+    eyes.append(eye)
 
-upper_joint = Entity(parent=elbow, position=(0,1,0))
-ujoint= Entity(parent=upper_joint, model= 'sphere', scale=0.5,position=(0, 1, 0), color=color.gray) 
-
-tip_base = [(0.2,1.5,0),(-0.2,1.5,0)]
-base=[]
-
-for pos in tip_base:
-     tip_base= Entity(parent=upper_joint,
-                      model="cube",
-                      scale=(0.1,1,0.1),
-                      color=color.pink,
-                      position=pos)
-     base.append(tip_base)
-     Entity(parent=tip_base,
-                      model=Cylinder(resolution=24, radius=0.5, height=0.1),
-                      color=color.gray,
-                      position=(0,0.5,0))
-     base.append(tip_base)
-     
-
+claw_closed_amount = 0.0  
 
 def update():
-   
+    global claw_closed_amount
+
+  
     speed = 0
     if held_keys['w']:
         speed = 4
@@ -97,7 +118,7 @@ def update():
     if held_keys['d']:
         rover.rotation_y += 75 * time.dt
 
-  
+   
     spin_delta = (speed / wheel_radius) * 57.3 * time.dt
     for w in wheels:
         w.rotation_x += spin_delta
@@ -113,16 +134,29 @@ def update():
     if held_keys['down arrow']:
         shoulder.rotation_x -= 60 * time.dt
 
-   
+    
     if held_keys['0']:
         elbow.rotation_x += 60 * time.dt
     if held_keys['1']:
         elbow.rotation_x -= 60 * time.dt
 
+   
     if held_keys['2']:
-            head_stand_pivot.rotation_y -= 60 * time.dt
+        head_stand_pivot.rotation_y -= 60 * time.dt
     if held_keys['3']:
-            head_stand_pivot.rotation_y += 60 * time.dt
+        head_stand_pivot.rotation_y += 60 * time.dt
+
+  
+    target_close = claw_closed_amount
+    if held_keys['c']:
+        target_close = 1.0
+    elif held_keys['o']:
+        target_close = 0.0
+
+    claw_closed_amount = lerp(claw_closed_amount, target_close, time.dt * 8)
+
     
+    left_claw_pivot.rotation_z = lerp(-15, 32, claw_closed_amount)
+    right_claw_pivot.rotation_z = lerp( 15,-32, claw_closed_amount)
 
 app.run()
