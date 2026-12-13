@@ -53,7 +53,12 @@ head_stand = Entity(model="cube", parent=head_stand_pivot, scale=(0.2,1,0.2), po
 head_pivot = Entity(parent=head_stand_pivot, position=(0,0.5,0))
 head = Entity(model='cube', scale=(1.7,0.8,0.5),parent=head_pivot, position=(0, 0,0), color=color.pink)
 
-
+eye_position = [(0.5,0,0.25),(-0.5,0,0.25)]
+eyes = []
+for pos in eye_position:
+    eye_position=Entity(parent=head_pivot,model=Cylinder(resolution=24, radius=0.5, height=0.1), scale=(0.5),position=pos,color=color.black,rotation_x=90)
+    eyes.append(eye_position)
+     
 
 upper_joint = Entity(parent=elbow, position=(0,1,0))
 ujoint= Entity(parent=upper_joint, model= 'sphere', scale=0.5,position=(0, 1, 0), color=color.gray) 
