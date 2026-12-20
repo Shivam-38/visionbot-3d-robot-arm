@@ -16,6 +16,8 @@ cam.get() helps us to set frames, int convert our return into integer."""
 width = int(cam.get(cv2.CAP_PROP_FRAME_WIDTH))
 height = int(cam.get(cv2.CAP_PROP_FRAME_HEIGHT))
 
+
+
 """Now we only capture the one image at a time so let create a loop having 30 or 60 frames per second where we use while loop,
 so the images continuesly appears on the screen and it feels like a video suppose we there is 30 FPS which means 30 frames per second,
 imagine is if we want 10 sec video so we need 300 frames for 10 sec video  how intresting it is, so we use while loop having Ture statement."""
@@ -29,6 +31,9 @@ while True:
     """here ret give true and frame prints a 3d arrays in the form of tuple"""
     # print(ret)
     # print(frame)
+    # print(type(frame))
+    # print(frame.shape)
+    # print(frame.size)
 
     """if ret is false the it break the code block """
     if not ret:
