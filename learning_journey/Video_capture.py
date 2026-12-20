@@ -16,22 +16,32 @@ cam.get() helps us to set frames, int convert our return into integer."""
 width = int(cam.get(cv2.CAP_PROP_FRAME_WIDTH))
 height = int(cam.get(cv2.CAP_PROP_FRAME_HEIGHT))
 
-
+"""Now we only capture the one image at a time so let create a loop having 30 or 60 frames per second where we use while loop,
+so the images continuesly appears on the screen and it feels like a video suppose we there is 30 FPS which means 30 frames per second,
+imagine is if we want 10 sec video so we need 300 frames for 10 sec video  how intresting it is, so we use while loop having Ture statement."""
 
 while True:
 
+    """cam.read() is the most important for continues frame appearance here, it looks at two things 1 is "ret" which is the frame was successfully  
+    captured  or not and the 2nd one is "frame" means the actual image captured by the camera   """
     ret,frame = cam.read()
+
+    """here ret give true and frame prints a 3d arrays in the form of tuple"""
     # print(ret)
     # print(frame)
 
+    """if ret is false the it break the code block """
     if not ret:
         break
 
+    """now imshow() helps to display our frame and window is takes two arguments one is window name and other is frame"""
     cv2.imshow("My webcam", frame)
 
+    """this helps us to take exit form that window using some keys, herre waitkey() is the time taken in millisecond to exit
+    after the key pressed """
     if cv2.waitKey(1) & 0xFF == ord('q'):
         break
-
+"""release() close the webcam connection and destroyALLWindows() closes opencv windows"""
 cam.release()
 cv2.destroyAllWindows()
 
