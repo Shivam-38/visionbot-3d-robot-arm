@@ -40,3 +40,4 @@ print(frame.size)
 print(frame.ndim)
 
 cam.release()
+
