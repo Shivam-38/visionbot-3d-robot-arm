@@ -31,3 +31,25 @@
 16. RING FINGER TIP
 20. PINKY TIP  """
 
+"""practical task"""
+
+import cv2
+import mediapipe as mp
+
+# Initialize Mediapipe
+
+# mp_hands detects the hand
+# mp_draw draws the detected hand
+mp_hands = mp.solutions.hands 
+mp_draw = mp.solutions.drawing_untils
+
+# creating the hand detector
+"""max_num_hands this tells mediapipe to detect maximum of one hand
+min_detection_confidence this set the minimun detection confidence to 70%
+min_tracking_confidence this controls the minimun confidence required for tracking an already detected hand."""
+hands = mp_hands.Hands(
+    max_num_hands = 1,
+    min_detection_confidence = 0.7,
+    min_tracking_confidence = 0.7
+)
+
